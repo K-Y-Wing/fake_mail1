@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>にせメール体験</title>
+<meta name="claude:search" content="スマホで、にせのメールからログイン画面やカード番号・口座番号の入力画面へ進む流れを疑似体験する練習ページ。架空の会社を使い、入力欄を押すと「ストップ！」の解説が出て、実際には何も入力できない。最後に見ぬきポイントと、どこで確かめるかを問うクイズがある。フィッシング詐欺の体験教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#14181c);--card:light-dark(#fff,#1f252b);--ink:light-dark(#1a1a1a,#f1f1f1);--sub:light-dark(#5b6168,#aab1b8);--line:light-dark(#d6dbe0,#38414a);--link:light-dark(#0a58ca,#7fb2ff);--stop:#c8102e;--ok:#11713a;--warn:#ffd23f;--brand:#0f6b6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tag{background:#333;color:#fff;font-size:13px;text-align:center;padding:4px 8px}
+.wrap{max-width:520px;margin:0 auto;min-height:calc(100vh - 30px);background:var(--card)}
+.scr{display:none}.scr.on{display:block}
+.big{display:block;width:100%;min-height:56px;border:0;border-radius:12px;font-weight:700;font-size:20px;padding:12px 16px;margin-top:14px}
+.pri{background:var(--brand);color:#fff}.sec{background:var(--bg);border:2px solid var(--line)}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tag">練習用の画面です（架空の会社「まなびカード」）</div>
+<div class="wrap">
+
+<!-- スタート -->
+<style>
+#s0{padding:28px 20px}
+#s0 .hero{background:var(--brand);color:#fff;border-radius:16px;padding:24px 20px;margin-bottom:18px}
+#s0 .hero p{margin:0}
+#s0 ul{padding-left:1.2em;margin:8px 0}
+</style>
+<section class="scr on" id="s0">
+ <div class="hero">
+  <h1>にせメールを<br>体験してみよう</h1>
+  <p>スマホに届く「にせメール」から、どんな画面に進んでしまうのかを体験します。</p>
+ </div>
+ <ul>
+  <li>このページは<b>練習用</b>です。</li>
+  <li>「まなびカード」は<b>架空の会社</b>です。</li>
+  <li>入力する欄は押しても<b>何も入力できません</b>。安心して押してください。</li>
+ </ul>
+ <button class="big pri" data-go="s1">はじめる</button>
+</section>
+
+<!-- 受信トレイ -->
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:20px}
+.mail{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px}
+.mail .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:9px;background:var(--link)}
+.mail .dot.read{background:transparent}
+.mail b{display:block}.mail small{display:block;color:var(--sub);font-size:15px;line-height:1.5}
+.mail .t{margin-left:auto;flex:none;color:var(--sub);font-size:14px}
+.hint{color:var(--sub);font-size:15px;padding:12px 16px}
+</style>
+<section class="scr" id="s1">
+ <div class="bar">受信トレイ</div>
+ <button class="mail" data-go="s2">
+  <span class="dot"></span>
+  <span><b>まなびカード</b>【重要】ご利用確認のお願い（本日中）<small>いつもまなびカードをご利用いただき、ありがとうございます。第三者による不正利用の…</small></span>
+  <span class="t">9:12</span>
+ </button>
+ <div class="mail"><span class="dot read"></span><span><b>ふれあい会</b>来月の集まりについて<small>皆さま、来月は第2木曜日に…</small></span><span class="t">昨日</span></div>
+ <div class="mail"><span class="dot read"></span><span><b>市民図書館</b>予約の本がご用意できました<small>ご予約いただいた本が…</small></span><span class="t">月曜</span></div>
+ <p class="hint">いちばん上のメールを押して、開いてみましょう。</p>
+</section>
+
+<!-- メール本文 -->
+<style>
+#s2 .head{padding:14px 16px;border-bottom:1px solid var(--line)}
+#s2 .head h2{font-size:21px;line-height:1.4;margin:0 0 6px}
+#s2 .from{font-size:15px;color:var(--sub);overflow-wrap:anywhere}
+#s2 .body{padding:16px}
+#s2 .red{color:var(--stop);font-weight:700}
+.lnk{display:block;width:100%;background:var(--link);color:#fff;border:0;border-radius:8px;font-weight:700;font-size:20px;padding:14px;margin:18px 0}
+#s2 .foot{font-size:14px;color:var(--sub)}
+</style>
+<section class="scr" id="s2">
+ <div class="bar"><button class="back" data-go="s1" style="border:0;background:none;color:var(--link);font-size:18px">＜ 受信</button></div>
+ <div class="head">
+  <h2>【重要】ご利用確認のお願い（本日中）</h2>
+  <div class="from">差出人：まなびカード &lt;info@manabicard-kakunin.top&gt;</div>
+ </div>
+ <div class="body">
+  <p>まなびカード会員さま</p>
+  <p>いつもまなびカードをご利用いただき、ありがとうございます。</p>
+  <p>お客さまのカードで、<b>第三者による不正利用の可能性があるお取引</b>を確認しました。お客さまの安全のため、現在カードのご利用を<b>一時停止</b>しております。</p>
+  <p class="red">本日23時59分までにご確認いただけない場合、カードは今後ご利用いただけなくなります。</p>
+  <button class="lnk" data-go="s3">▶ 今すぐ確認する</button>
+  <p class="foot">※本メールは送信専用です。ご返信いただいてもお答えできません。<br>まなびカード株式会社 カスタマーセンター</p>
+ </div>
+</section>
+
+<!-- 偽ページ共通 -->
+<style>
+.url{display:flex;align-items:center;gap:8px;background:var(--bg);margin:10px 12px;border-radius:10px;padding:8px 12px;font-size:15px;color:var(--sub);overflow-wrap:anywhere}
+.site{padding:8px 18px 28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--brand);margin:8px 0 14px}
+.logo i{width:34px;height:34px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.site h2{font-size:22px;margin:4px 0 6px}
+.site .note{font-size:15px;color:var(--sub);margin:0 0 10px}
+.fld{display:block;width:100%;text-align:left;margin-top:12px;background:none;border:0;padding:0}
+.fld span{display:block;font-size:16px;font-weight:700;margin-bottom:4px}
+.fld em{display:block;font-style:normal;border:2px solid var(--line);border-radius:8px;padding:12px;color:var(--sub);background:var(--card);min-height:52px}
+.alert{background:light-dark(#fff3f3,#3a1f22);border-left:5px solid var(--stop);padding:10px 12px;font-size:16px;margin-bottom:6px}
+</style>
+
+<section class="scr" id="s3">
+ <div class="url">🔒 manabicard-login.top/member</div>
+ <div class="site">
+  <div class="logo"><i>ま</i>まなびカード</div>
+  <div class="alert">お客さまのカードは現在<b>利用停止中</b>です。ログインして本人確認を行ってください。</div>
+  <h2>会員ログイン</h2>
+  <button class="fld" data-stop="a"><span>ID（メールアドレス）</span><em>入力してください</em></button>
+  <button class="fld" data-stop="a"><span>パスワード</span><em>入力してください</em></button>
+  <button class="big pri" data-stop="a">ログイン</button>
+ </div>
+</section>
+
+<section class="scr" id="s4">
+ <div class="url">🔒 manabicard-login.top/verify</div>
+ <div class="site">
+  <div class="logo"><i>ま</i>まなびカード</div>
+  <h2>ご本人確認（2／3）</h2>
+  <p class="note">停止を解除するため、お手元のカード情報を入力してください。</p>
+  <button class="fld" data-stop="b"><span>カード番号（16けた）</span><em>0000 0000 0000 0000</em></button>
+  <button class="fld" data-stop="b"><span>有効期限</span><em>月 ／ 年</em></button>
+  <button class="fld" data-stop="b"><span>セキュリティコード（カード裏の3けた）</span><em>000</em></button>
+  <button class="big pri" data-stop="b">次へ</button>
+ </div>
+</section>
+
+<section class="scr" id="s5">
+ <div class="url">🔒 manabicard-login.top/bank</div>
+ <div class="site">
+  <div class="logo"><i>ま</i>まなびカード</div>
+  <h2>お支払い口座の確認（3／3）</h2>
+  <p class="note">引き落とし口座に誤りがないか確認のため、入力してください。</p>
+  <button class="fld" data-stop="c"><span>銀行名</span><em>例：○○銀行</em></button>
+  <button class="fld" data-stop="c"><span>支店名・口座番号</span><em>入力してください</em></button>
+  <button class="fld" data-stop="c"><span>キャッシュカードの暗証番号（4けた）</span><em>0000</em></button>
+  <button class="big pri" data-stop="c">確認を完了する</button>
+ </div>
+</section>
+
+<!-- ストップ画面 -->
+<style>
+#stop{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#stop.on{display:flex}
+#stop .box{background:var(--card);max-width:480px;width:100%;border-radius:18px;overflow:hidden;max-height:92vh;overflow-y:auto}
+#stop .top{background:var(--stop);color:#fff;text-align:center;padding:18px 12px}
+#stop .top b{display:block;font-size:40px;line-height:1.2}
+#stop .in{padding:16px 18px 20px}
+#stop .in p{margin:0 0 10px}
+#stop .pt{background:light-dark(#fff8d6,#3a3418);border-radius:10px;padding:10px 12px;font-weight:700}
+</style>
+<div id="stop" role="dialog" aria-modal="true" aria-labelledby="stopT">
+ <div class="box">
+  <div class="top"><b id="stopT">ストップ！</b>ヒヤッとしましたか？</div>
+  <div class="in">
+   <div id="stopMsg"></div>
+   <button class="big pri" id="stopNext">続きを見る</button>
+  </div>
+ </div>
+</div>
+
+<!-- ふり返り -->
+<style>
+#s6{padding:22px 18px 30px}
+#s6 h2{font-size:24px;margin:22px 0 10px}
+.pts{display:grid;gap:10px}
+.pts div{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px}
+.pts b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--stop);color:#fff;display:grid;place-items:center}
+.pts q{quotes:"「" "」";font-weight:700;color:var(--stop)}
+.ch{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:14px;margin-top:10px;font-size:18px}
+.ch.good{border-color:var(--ok);background:light-dark(#e9f7ee,#163322)}
+.ch.bad{border-color:var(--stop);background:light-dark(#fdeeee,#3a1f22)}
+.ch small{display:block;margin-top:6px;font-size:16px;font-weight:700}
+.ch.good small{color:var(--ok)}.ch.bad small{color:var(--stop)}
+.rule{background:var(--brand);color:#fff;border-radius:16px;padding:20px;margin-top:22px;font-size:20px;font-weight:700;line-height:1.6;text-align:center}
+.rule span{display:block;font-size:16px;font-weight:400;margin-top:8px}
+</style>
+<section class="scr" id="s6">
+ <h1>体験、おつかれさまでした</h1>
+ <p>本物のにせメールでは、ストップ画面は出ません。押してしまう前に気づけるよう、見ぬきポイントをおさらいしましょう。</p>
+ <h2>にせメールの3つの特徴</h2>
+ <div class="pts">
+  <div><b>1</b><span><q>本日中</q><q>利用停止</q>など、<b style="all:unset;font-weight:700">急がせる・こわがらせる</b>言葉</span></div>
+  <div><b>2</b><span><q>今すぐ確認する</q>など、<b style="all:unset;font-weight:700">リンクを押させる</b>ボタン</span></div>
+  <div><b>3</b><span>ID・パスワード、カード番号、口座番号や暗証番号を<b style="all:unset;font-weight:700">入力させる</b>画面</span></div>
+ </div>
+
+ <h2>考えてみましょう</h2>
+ <p>本当に「不正利用かも」と心配になったら、<b>どこで確かめますか？</b><br>この場面の「公式」とは、具体的に何でしょう。あてはまるものを押してください。</p>
+ <div id="quiz"></div>
+
+ <div class="rule">届いたものではなく、<br>手元にあるもので確かめる<span>メールのリンクは押さない。<br>本物のカード会社が、暗証番号を聞くことはありません。</span></div>
+ <button class="big sec" data-go="s0">最初からもう一度</button>
+</section>
+
+</div>
+
+<script>
+{
+const stops={
+ a:{msg:'<p>ここで<b>IDとパスワード</b>を入れると、だまし取られてしまいます。</p><p>このページは、本物そっくりに作られた<b>にせのページ</b>です。上のアドレスも、本物の会社のものではありません。</p><p class="pt">メールのリンクから開いたページには、入力しない。</p>',next:'s4',btn:'このあと、どうなる？'},
+ b:{msg:'<p>ここで<b>カード番号</b>を入れると、知らない人にネットで使われてしまいます。</p><p>「停止を解除するため」「本人確認のため」は、入力させるための決まり文句です。</p><p class="pt">カード番号は、自分から買い物をするとき以外は入れない。</p>',next:'s5',btn:'まだ続きます'},
+ c:{msg:'<p><b>口座番号や暗証番号</b>まで聞かれました。ここまで来ると、お金を直接ねらわれます。</p><p class="pt">カード会社や銀行が、暗証番号を聞くことはありません。聞かれたら詐欺です。</p>',next:'s6',btn:'ふり返りへ'}
+};
+const quiz=[
+ {t:'メールに書いてある電話番号',ok:false,r:'にせメールなら、電話番号もにせものです。'},
+ {t:'AIに聞いて出てきた電話番号',ok:false,r:'AIがにせの番号を答えてしまった例があります。'},
+ {t:'カードの裏に書いてある電話番号',ok:true,r:'手元のカードは本物です。いちばん確実です。'},
+ {t:'自分で入れたカード会社のアプリ',ok:true,r:'メールではなく、自分で開いたアプリなら安心です。'}
+];
+const $=s=>document.querySelector(s);
+const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0);if(id==='s6')drawQuiz()};
+let nextId='s6';
+const stop=k=>{const s=stops[k];$('#stopMsg').innerHTML=s.msg;$('#stopNext').textContent=s.btn;nextId=s.next;$('#stop').classList.add('on');$('#stopNext').focus()};
+function drawQuiz(){
+ $('#quiz').innerHTML=quiz.map((q,i)=>`<button class="ch" data-q="${i}">${q.t}<small hidden></small></button>`).join('');
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+ const s=e.target.closest('[data-stop]');if(s){stop(s.dataset.stop);return}
+ const q=e.target.closest('[data-q]');
+ if(q){const d=quiz[q.dataset.q];q.classList.remove('good','bad');q.classList.add(d.ok?'good':'bad');const sm=q.querySelector('small');sm.hidden=false;sm.textContent=(d.ok?'◯ そのとおり　':'✕ ここは危険　')+d.r}
+});
+$('#stopNext').addEventListener('click',()=>{$('#stop').classList.remove('on');show(nextId)});
+}
+</script>
+</body>
+</html>
